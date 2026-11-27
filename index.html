@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<!--اللغة لغة عربية والاتجاه من اليمين للشمال-->
+<head>
+<meta charset="UTF-8">
+<!--charset بيعكس اتجاه العربي عشان يكتب مظبوط والمتصفح يفهمه-->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--viewport هي الي هتخلي التطبيق يناسب كل الشاشات سواء تليفون لابتوب تابليت كومبيوتر كل حاجة-->
+<title>إزيك يا مذاكر🌱</title>
+<style>
+  *{box-sizing:border-box;font-family:sans-serif;margin:0;padding:0}
+  /*المربع بدون حواف والخط بدون زخرفة ومتحطش مسافة من نفسك*/
+  body{background:#0a0f0a;color:white;padding:20px;padding-bottom:100px}
+  /*لون الخلفية بتاعت التطبيق والمسافة بين الكلام هتكون عشرين بكسل وكل زرار ١٠٠ بكسل*/
+  .card{max-width:420px;margin:25px auto;background:#111411;border:1.5px solid #00ff88;border-radius:20px;padding:28px 20px;text-align:center;box-shadow:0 0 30px rgba(0,255,136,.25)}
+  h1,h2{color:#00ff88;margin-bottom:8px}
+  /*الكلام الكبير ولونه والمسافة الي تحته 8 بكسل*/
+  .sub{color:#ccc;font-size:15px;margin-bottom:20px}
+  /*الكلام الصغير الي تحت الكلام الكبير ولونه وحجمه والمسافة الي تحته*/
+  input{width:100%;padding:14px;border-radius:10px;border:1.5px solid #00ff88;background:black;color:white;text-align:center;font-size:18px;margin-bottom:14px}
+  .btn-green{width:100%;padding:14px;background:#00ff88;color:#000;border:none;border-radius:10px;font-size:20px;font-weight:bold;cursor:pointer}
+  /*زرار يلا جاهز وعرضه والمسافة والخلفية ولونه ومعندهوش ايطار وحوافه ناعمة وحجم الكلام وتخن الخط والبوينتر عشان لو التطبيق اتفتح على كومبيوتر تظهر علامة إنه يدوس عليها*/
+  .btn-outline{padding:10px 14px;background:transparent;color:white;border:1.5px solid #00ff88;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer}
+  /*زرار الإعادة ملهوش لون من جواه بس ليه حواف ناعمة وحجم الخط وتخين ونفس العلامة أنه يدوس عليها*/
+  .timer-circle{width:230px;height:230px;border-radius:50%;margin:20px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;background:conic-gradient(#00ff88 100%, #1e3a28 0%);position:relative}
+  /*دايرة المؤقت والفيلكس هو الي هيخلي الأرقام مظبوطة وفي النص والكونك جرايدينت هو الي هيخلي الكلام حلو بدرجة اللون الفسفوري*/
+  .timer-circle::before{content:"";position:absolute;inset:14px;background:#111411;border-radius:50%}
+  /*دايرة أصغر بلون أسود عشان الدايرة الي قبلها تبان أوضح فوقيها*/
+  .timer-circle span,.timer-circle b{position:relative;z-index:1;padding:0 12px}
+  /*الكلام والأرقام يبقوا فوق الدايرة السودا*/
+  #time{font-size:55px;font-weight:bold}
+  .row{display:flex;gap:10px;justify-content:center;margin-top:15px}
+  /*التلت زراير بتوع المؤقت ابدأ ووقف وإعادة جنب بعض والمسافة بينهم 10 بكسل*/
+  .row button{flex:1}
+  /*التلت زراير نفس الحجم*/
+  .student{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1C211C;padding:14px;border-radius:12px;margin-top:10px;text-align:right}
+  .student-first{background:#00C853;color:#000}
+  .student-first .bar{background:#1b5e20}
+  .student-first .bar div{background:#fff}
+  /*المركز الأول لونه مميز عشان يبان إنه المركز الأول*/
+  .student.me{border:2px solid #00ff88;box-shadow:0 0 12px rgba(0,255,136,.5)}
+  .bar{height:20px;background:#2a332a;border-radius:10px;margin-top:8px;overflow:hidden}
+  /*البطارية الي بتتملي على حسب ترتيب ساعات المذاكرة*/
+  .bar div{height:100%;background:#00ff88}
+  .big-num{font-size:70px;font-weight:bold}
+  /*الرقم الكبير في صفحة التوتال بتاعت تحدي الساعات*/
+  .stats{display:flex;gap:10px;background:#1C211C;padding:14px;border-radius:12px;margin:15px 0;justify-content:space-around}
+  .nav{position:fixed;bottom:0;left:0;right:0;background:#111411;border-top:1.5px solid #00ff88;display:flex;justify-content:space-around;padding:12px 8px;gap:8px;z-index:10}
+  /*شريط الزراير الي تحت خالص للتنقل بين الصفحات*/
+  .nav button{flex:1;background:transparent;color:#00ff88;border:1.5px solid #00ff88;border-radius:10px;padding:10px 5px;font-size:16px;font-weight:bold;cursor:pointer}
+  .nav button.active{background:#00ff88;color:#000;box-shadow:0 0 15px rgba(0,255,136,.6)}
+  /*الزر النشط ينور باللون الأخضر عشان نعرف إحنا في أنهي صفحة*/
+  .page{display:none}
+  /*كل الصفحات مستخبية في الأول*/
+  .page.active{display:block}
+  /*الصفحة النشطة بس هي الي بتظهر*/
+  #myRank{background:#00ff88;color:#000;padding:12px;border-radius:12px;font-weight:bold;margin-bottom:15px;display:none}
+</style>
+</head>
+<body>
+  <!--الجزء الخاص بالصفحة الرئيسية-->
+  <div id="page-home" class="page active">
+    <div class="card">
+      <h1>إزيك يا مذاكر🌱🌟</h1>
+      <p class="sub">جاهز تبدأ انهارده يا بطل؟😼</p>
+      <p id="currentUserMsg" style="color:#00ff88;margin-bottom:12px;font-weight:900"></p>
+      <!--لوحة صغيرة بتقول الشخص مكمل بانهي اسم-->
+      <input id="nameInput" placeholder="أكتب اسمك هنا يا فنان">
+      <button class="btn-green" id="saveBtn">ايوا جاهز💪🏻</button>
+      <button class="btn-outline" id="logoutBtn" style="width:100%;margin-top:10px;display:none">ده مش أنا؟ هأغير الاسم</button>
+      <p id="welcomeMsg" style="margin-top:10px;color:#00ff88"></p>
+      <p class="sub" style="margin-top:20px">اتنقل في التطبيق من الزراير الي تحت</p>
+    </div>
+  </div>
+
+  <!--صفحة المؤقت-->
+  <div id="page-timer" class="page">
+    <div class="card">
+      <h2>⏱ مؤقت المذاكرة</h2>
+      <p class="sub" id="timerUser">جلسة بومودورو(عداد الطماطم)</p>
+      <div class="timer-circle" id="circle">
+        <span id="time">25:00</span>
+        <b id="timerMsg">ركز يا مذاكر طول 25 دقيقة دول ومتستهونش بيهم</b>
+      </div>
+      <div class="row">
+        <button class="btn-green" id="startBtn">ابدأ</button>
+        <button class="btn-outline" id="stopBtn">وقف</button>
+        <button class="btn-outline" id="resetBtn">إعادة</button>
+      </div>
+    </div>
+  </div>
+
+  <!--صفحة الترتيب-->
+  <div id="page-board" class="page">
+    <div class="card">
+      <h2>ترتيب المذاكرز🌟</h2>
+      <p class="sub">ترتيب إلي داخلين</p>
+      <div id="myRank"></div>
+      <div id="board"></div>
+    </div>
+  </div>
+
+  <!--صفحة توتال ساعات التطبيق كله-->
+  <div id="page-total" class="page">
+    <div class="card">
+      <h2>التوتال على التطبيق للكل🌟</h2>
+      <div class="big-num" id="totalNum">0</div>
+      <p class="sub">عدد الساعات الي اتذاكرت</p>
+      <div class="stats">
+        <div>👥🌟<span id="countNum">0</span> طالب</div>
+        <div>الهدف🎯<br><span id="goalText">200</span> ساعة</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <span>الي وصلنا ليه</span><b id="percent" style="color:#00ff88"></b>
+      </div>
+      <div class="bar"><div id="totalBar" style="width:0%"></div></div>
+      <p class="sub" style="margin-top:12px" id="totalText"></p>
+    </div>
+  </div>
+
+  <!--التنقل بين الصفحات-->
+  <div class="nav">
+    <button id="nav-home" class="active">الرئيسية</button>
+    <button id="nav-timer">المؤقت</button>
+    <button id="nav-board">الترتيب</button>
+    <button id="nav-total">التوتال</button>
+  </div>
+
+  <script>
+    function loadStudents(){
+      let v2 = JSON.parse(localStorage.getItem("studentsV2"));
+      //افترض إننا عملنا قايمة للطلاب اسمها studentsV2
+      if(v2) return v2;
+      //لو القايمة متسجلة فعلاً في اللوكال استوريج رجعها
+      let oldNames = JSON.parse(localStorage.getItem("names")) || [];
+      let oldTimes = JSON.parse(localStorage.getItem("students")) || [];
+      if(oldNames.length > 0){
+        let converted = oldNames.map((n,i) => ({name: n, time: oldTimes[i] || 0}));
+        localStorage.setItem("studentsV2", JSON.stringify(converted));
+        return converted;
+      }
+      return [];
+    }
+
+    let students = loadStudents();
+    let currentUser = localStorage.getItem("currentUser") || "";
+
+    function saveData(){
+      localStorage.setItem("studentsV2", JSON.stringify(students));
+      localStorage.setItem("currentUser", currentUser);
+    }
+
+    function showPage(pageName){
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+      document.getElementById("page-" + pageName).classList.add("active");
+      document.getElementById("nav-" + pageName).classList.add("active");
+      if(pageName === "board") showBoard();
+      if(pageName === "total") showTotal();
+    }
+
+    document.getElementById("nav-home").addEventListener("click", () => showPage("home"));
+    document.getElementById("nav-timer").addEventListener("click", () => showPage("timer"));
+    document.getElementById("nav-board").addEventListener("click", () => showPage("board"));
+    document.getElementById("nav-total").addEventListener("click", () => showPage("total"));
+
+    function saveName(){
+      let n = document.getElementById("nameInput").value.trim();
+      if(!n) return alert("شكلك نسيت تكتب اسمك");
+      let existingIndex = students.findIndex(s => s.name === n);
+      if(existingIndex !== -1 && currentUser !== n){
+        alert("الاسم ده موجود بالفعل! ⚠️\nفي حد تاني اسمه " + n);
+        return;
+      }
+      if(existingIndex === -1){
+        students.push({name: n, time: 0});
+      }
+      currentUser = n;
+      saveData();
+      document.getElementById("welcomeMsg").innerText = "عاش يا " + n + " 💚 يلا نبدأ";
+      updateCurrentUserUI();
+      showBoard();
+      showTotal();
+      showPage("timer");
+    }
+
+    function updateCurrentUserUI(){
+      let msg = document.getElementById("currentUserMsg");
+      let logout = document.getElementById("logoutBtn");
+      let timerUser = document.getElementById("timerUser");
+      if(currentUser){
+        msg.innerText = "مكمل كـ: " + currentUser + " ✅";
+        document.getElementById("nameInput").value = currentUser;
+        logout.style.display = "block";
+        timerUser.innerText = "جلسة بومودورو(عداد الطماطم) " + currentUser;
+      } else {
+        msg.innerText = "";
+        logout.style.display = "none";
+        timerUser.innerText = "جلسة بومودورو(عداد الطماطم)";
+      }
+    }
+
+    function logout(){
+      currentUser = "";
+      localStorage.removeItem("currentUser");
+      document.getElementById("nameInput").value = "";
+      document.getElementById("welcomeMsg").innerText = "";
+      updateCurrentUserUI();
+    }
+
+    function showBoard(){
+      let boardDiv = document.getElementById("board");
+      let rankDiv = document.getElementById("myRank");
+      if(students.length === 0){
+        boardDiv.innerHTML = '<p style="color:#ccc; margin-top:10px; font-size:14px">لسه مفيش حد انضم لسا دي فرصتك تكون الأول!</p>';
+        rankDiv.style.display = "none";
+        return;
+      }
+      let list = [...students].sort((a,b) => b.time - a.time);
+      let max = list[0] ? list[0].time : 1;
+      let html = "";
+      let myRankIndex = list.findIndex(s => s.name === currentUser);
+      if(myRankIndex !== -1){
+        rankDiv.style.display = "block";
+        rankDiv.innerText = "ترتيبك: رقم " + (myRankIndex + 1) + " من " + list.length + " • " + list[myRankIndex].time.toFixed(1) + " ساعة 🔥";
+      } else {
+        rankDiv.style.display = "none";
+      }
+      list.forEach((s, index) => {
+        let icon = index === 0 ? "👑" : index === 1 ? "🥈" : index === 2 ? "🥉" : "🌱";
+        let cls = "student";
+        if(index === 0) cls += " student-first";
+        if(s.name === currentUser) cls += " me";
+        let width = max > 0 ? (s.time / max * 100) : 0;
+        let you = s.name === currentUser ? " (انت)" : "";
+        html += '<div class="' + cls + '"><div style="flex:1"><b>' + icon + ' ' + (index + 1) + ' • ' + s.name + you + '</b><div class="bar"><div style="width:' + width + '%"></div></div></div><span>' + s.time.toFixed(1) + ' ساعة</span></div>';
+      });
+      boardDiv.innerHTML = html;
+    }
+
+    function showTotal(){
+      let total = students.reduce((a,b) => a + b.time, 0);
+      document.getElementById("totalNum").innerText = total.toFixed(1);
+      document.getElementById("countNum").innerText = students.length;
+      function getNextGoal(g){
+        if(g === 200) return 500;
+        if(g === 500) return 1000;
+        return g * 10;
+      }
+      let goal = 200;
+      let prevGoal = 0;
+      while(total >= goal){
+        prevGoal = goal;
+        goal = getNextGoal(goal);
+      }
+      let p = Math.min((total / goal * 100), 100);
+      document.getElementById("percent").innerText = p.toFixed(1) + "%";
+      document.getElementById("totalBar").style.width = p + "%";
+      document.getElementById("goalText").innerText = goal;
+      if(total >= 200 && Math.abs(total - prevGoal) < 0.5 && prevGoal !== 0){
+        document.getElementById("totalText").innerText = "🎉🎉🎉 خلصنا " + prevGoal + " ساعة! الليفل الجديد: " + total.toFixed(1) + " من " + goal + " ساعة، يلا بينا!";
+      } else {
+        document.getElementById("totalText").innerText = "جمعنا " + total.toFixed(1) + " من " + goal + " ساعة، فاضل " + (goal - total).toFixed(1) + " ساعة ونعدي الليفل ده!";
+      }
+    }
+
+    let totalSeconds = 25 * 60;
+    let left = totalSeconds;
+    let timer = null;
+
+    function updateTimer(){
+      let m = Math.floor(left / 60);
+      let s = left % 60;
+      if(s < 10) s = "0" + s;
+      document.getElementById("time").innerText = m + ":" + s;
+      let percent = (left / totalSeconds) * 100;
+      document.getElementById("circle").style.background = "conic-gradient(#00ff88 " + percent + "%, #1e3a28 0%)";
+      document.getElementById("timerMsg").innerText = "ركز يا مذاكر! باقي " + m + " دقيقة";
+    }
+
+    function startTimer(){
+      if(timer) return;
+      if(!currentUser){
+        alert("اكتب اسمك الأول في الرئيسية عشان الساعات تتحسب ليك!");
+        showPage("home");
+        return;
+      }
+      timer = setInterval(() => {
+        if(left > 0){
+          left--;
+          updateTimer();
+        } else {
+          clearInterval(timer);
+          timer = null;
+          alert("عاش يا مذاكر! خلصت جلسة 25 دقيقة 🔥");
+          let myIndex = students.findIndex(s => s.name === currentUser);
+          if(myIndex !== -1){
+            students[myIndex].time += (25 / 60);
+            saveData();
+            showBoard();
+            showTotal();
+          }
+          resetTimer();
+        }
+      }, 1000);
+    }
+
+    function stopTimer(){
+      //دالة عشان توقف المؤقت وتفرغ المتغير صح
+      clearInterval(timer);
+      timer = null;
+    }
+
+    function resetTimer(){
+      //دالة عشان نرستر الوقت ونعمله إعادة
+      stopTimer();
+      left = totalSeconds;
+      updateTimer();
+    }
+
+    document.getElementById("saveBtn").addEventListener("click", saveName);
+    document.getElementById("logoutBtn").addEventListener("click", logout);
+    document.getElementById("startBtn").addEventListener("click", startTimer);
+    document.getElementById("stopBtn").addEventListener("click", stopTimer);
+    document.getElementById("resetBtn").addEventListener("click", resetTimer);
+
+    updateCurrentUserUI();
+    showBoard();
+    showTotal();
+    updateTimer();
+  </script>
+</body>
+</html>
